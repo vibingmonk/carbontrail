@@ -1,0 +1,56 @@
+{
+  "fields": {
+    "supplier_name": {
+      "value": null,
+      "any_ok": true
+    },
+    "reporting_year": "2025",
+    "reporting_period_end": "2025-12-31",
+    "consolidation_approach": null,
+    "boundary_description": {
+      "value": null,
+      "any_ok": true
+    },
+    "scope1_tco2e": 6525,
+    "scope2_location_tco2e": 26582,
+    "scope2_market_tco2e": 16960,
+    "scope3_total_tco2e": 1312249,
+    "scope3_cat1_tco2e": 1074181,
+    "scope3_cat4_tco2e": 73677,
+    "total_emissions_tco2e": 1335734,
+    "customer_allocated_tco2e": null,
+    "allocation_method": null,
+    "customer_revenue_share_pct": null,
+    "total_energy_mwh": null,
+    "renewable_electricity_pct": {
+      "value": null,
+      "any_ok": true
+    },
+    "ghg_standard": null,
+    "emission_factor_sources": null,
+    "gwp_source": null,
+    "base_year": null,
+    "third_party_verified": "true",
+    "assurance_level": {
+      "value": null,
+      "any_ok": true
+    },
+    "verifier_name": {
+      "value": null,
+      "any_ok": true
+    },
+    "sbti_status": null,
+    "target_reduction_pct": null,
+    "target_year": null
+  },
+  "notes": {
+    "source": "KOKUYO ESG data book (office furniture/stationery, Japan), macro-enabled .xlsm. Answer key hand-checked by Claude from the published file, not confirmed by the company. File fetched with samples/fetch_real_files.py.",
+    "patterns": [
+      "Entirely in Japanese (company name KOKUYO / コクヨ, so name is any_ok for the scorer)",
+      "Macro-enabled .xlsm; parsed as data only, macros never run",
+      "Electricity share is 'non-fossil' (42.4%), which includes non-renewable certificates, so renewable % is ambiguous",
+      "No group total energy (only per-site GJ), no base year, no targets in the workbook",
+      "Marked as third-party assured; assurer and level not named"
+    ]
+  }
+}

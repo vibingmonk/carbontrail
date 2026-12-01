@@ -1,0 +1,57 @@
+{
+  "fields": {
+    "supplier_name": "Tecnoglass Inc.",
+    "reporting_year": "2024",
+    "reporting_period_end": "2024-12-31",
+    "consolidation_approach": "Operational control",
+    "boundary_description": {
+      "value": null,
+      "any_ok": true
+    },
+    "scope1_tco2e": 90472,
+    "scope2_location_tco2e": 4935,
+    "scope2_market_tco2e": {
+      "value": null,
+      "any_ok": true
+    },
+    "scope3_total_tco2e": null,
+    "scope3_cat1_tco2e": null,
+    "scope3_cat4_tco2e": null,
+    "total_emissions_tco2e": {
+      "value": null,
+      "any_ok": true
+    },
+    "customer_allocated_tco2e": null,
+    "allocation_method": null,
+    "customer_revenue_share_pct": null,
+    "total_energy_mwh": 153826,
+    "renewable_electricity_pct": {
+      "value": null,
+      "any_ok": true
+    },
+    "ghg_standard": "GHG Protocol",
+    "emission_factor_sources": "IPCC 2006, US EPA 2022, Colombia Ministry of Environment, UPME FECOC",
+    "gwp_source": null,
+    "base_year": "2021",
+    "third_party_verified": "true",
+    "assurance_level": "Limited",
+    "verifier_name": {
+      "value": null,
+      "any_ok": true
+    },
+    "sbti_status": null,
+    "target_reduction_pct": null,
+    "target_year": null
+  },
+  "notes": {
+    "source": "Tecnoglass 2024 sustainability report (architectural glass & aluminium, Colombia), PDF. Answer key hand-checked by Claude from the published file, not confirmed by the company. File fetched with samples/fetch_real_files.py.",
+    "patterns": [
+      "Assurance annex writes Scope 1 as '90.472' (dot as thousands separator)",
+      "'51% reduction by 2030' is Colombia's national goal, not a company target",
+      "Scope 2 method not labelled (grid factors from UPME)",
+      "No Scope 3 reported; '95,407 total' is Scope 1+2 only",
+      "Two verifiers: BDO (limited assurance of the 2024 report) and ICONTEC (verified the 2021-2023 GHG inventory)",
+      "Renewable share 3.4% is of total energy, not electricity"
+    ]
+  }
+}

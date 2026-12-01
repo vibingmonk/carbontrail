@@ -23,6 +23,24 @@ FILES = [
      "https://www.triviumpackaging.com/media/4pcouk0p/independent-assurance-statement-reissued-20-03-2026.pdf", 267061),
     ("anglogold_ashanti_real", "AGA-SR21-workbook.xls",
      "https://www.aga-reports.com/21/download/AGA-SR21-workbook.xls", 905728),
+    ("agc_real", "AGC_esgdata_public.xlsx",
+     "https://www.agc.com/sustainability/pdf/AGC_esgdata_public.xlsx", 251465),
+    ("ricoh_real", "ricoh_environmental_data.xlsx",
+     "https://www.ricoh.com/-/media/Ricoh/Sites/com/sustainability/data/xlsx/environmental_data.xlsx", 236374),
+    ("kokuyo_real", "kokuyo_2026_esg_data.xlsm",
+     "https://www.kokuyo.com/sites/default/files/shared_contents/sustainability/assets/xlsx/2026_esg_data.xlsm", 266236),
+    ("fortescue_real", "fortescue_fy25_esg_databook.xlsx",
+     "https://content.fortescue.com/fortescue17114-fortescueeb60-productionbbdb-8be5/media/project/fortescueportal/"
+     "shared/documents/reporting/100-ds-gn-0003-fy25-esg-databook-rev5.xlsx", 1514069),
+    ("vetropack_real", "Vetropack_Sustainability_2024.pdf",
+     "https://report.vetropack.com/2024/app/uploads/Vetropack_Sustainability_2024.pdf", 5770872),
+    ("tecnoglass_real", "Tecnoglass_Sustainability_Report_2024.pdf",
+     "https://www.tecnoglass.com/wp-content/uploads/2025/09/Sustainability-Report-2024-english_compressed.pdf", 9588093),
+    ("ardagh_metal_packaging_real", "AMP_Sustainability_Report_2024.pdf",
+     "https://ardaghmetalpackaging.com/uploads/media-centre/AMP_Sustainability_Report_2024.pdf", 8777345),
+    ("michelin_real", "Michelin_ESG_roadshow_2025.pdf",
+     "https://dgaddcosprod.blob.core.windows.net/cxf-corporate/attachments/"
+     "ezxyrgmnt7sp0xs6t8dxhrz9-sg-bernstein-esg-roadshow-investor-presentation.pdf", 5026355),
 ]
 
 

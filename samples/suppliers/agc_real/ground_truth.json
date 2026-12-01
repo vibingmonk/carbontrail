@@ -1,0 +1,60 @@
+{
+  "fields": {
+    "supplier_name": "AGC Inc.",
+    "reporting_year": "2025",
+    "reporting_period_end": {
+      "value": null,
+      "any_ok": true
+    },
+    "consolidation_approach": null,
+    "boundary_description": {
+      "value": null,
+      "any_ok": true
+    },
+    "scope1_tco2e": 5953206.47,
+    "scope2_location_tco2e": 4161430.03,
+    "scope2_market_tco2e": 3510074.55,
+    "scope3_total_tco2e": 10401330,
+    "scope3_cat1_tco2e": 3952902,
+    "scope3_cat4_tco2e": 1039641,
+    "total_emissions_tco2e": 19864611.02,
+    "customer_allocated_tco2e": null,
+    "allocation_method": null,
+    "customer_revenue_share_pct": null,
+    "total_energy_mwh": {
+      "value": 29073111,
+      "absent_ok": true
+    },
+    "renewable_electricity_pct": {
+      "value": null,
+      "any_ok": true
+    },
+    "ghg_standard": null,
+    "emission_factor_sources": null,
+    "gwp_source": null,
+    "base_year": null,
+    "third_party_verified": "true",
+    "assurance_level": {
+      "value": null,
+      "any_ok": true
+    },
+    "verifier_name": "SGS Japan Inc.",
+    "sbti_status": {
+      "value": null,
+      "any_ok": true
+    },
+    "target_reduction_pct": null,
+    "target_year": null
+  },
+  "notes": {
+    "source": "AGC ESG data workbook (glass & chemicals, Japan), .xlsx. Answer key hand-checked by Claude from the published file, not confirmed by the company. File fetched with samples/fetch_real_files.py.",
+    "patterns": [
+      "Unit column says '1,000 t-CO2' but values are in tonnes (5,953,206 = ~6 Mt, AGC's actual Scope 1); converting kt->t would be 1,000x too high",
+      "Every sheet duplicated in Japanese and English",
+      "Seven year columns (2019-2025); 2025 is the latest",
+      "Energy only in TJ (higher heating value), split by source; total MWh must be derived (104,663.2 TJ)",
+      "Total row note says location-based while the heading says market-based",
+      "Assurance by SGS Japan for 2025 data; assurance level not stated"
+    ]
+  }
+}

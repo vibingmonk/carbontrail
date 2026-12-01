@@ -1,0 +1,78 @@
+{
+  "fields": {
+    "supplier_name": "Fortescue",
+    "reporting_year": "2025",
+    "reporting_period_end": "2025-06-30",
+    "consolidation_approach": {
+      "value": null,
+      "any_ok": true
+    },
+    "boundary_description": {
+      "value": null,
+      "any_ok": true
+    },
+    "scope1_tco2e": 2640000,
+    "scope2_location_tco2e": 380000,
+    "scope2_market_tco2e": 520000,
+    "scope3_total_tco2e": 275880000,
+    "scope3_cat1_tco2e": 2280000,
+    "scope3_cat4_tco2e": 3070000,
+    "total_emissions_tco2e": {
+      "value": 279040000,
+      "absent_ok": true
+    },
+    "customer_allocated_tco2e": null,
+    "allocation_method": null,
+    "customer_revenue_share_pct": null,
+    "total_energy_mwh": 11914376,
+    "renewable_electricity_pct": {
+      "value": null,
+      "any_ok": true
+    },
+    "ghg_standard": {
+      "value": null,
+      "any_ok": true
+    },
+    "emission_factor_sources": {
+      "value": null,
+      "any_ok": true
+    },
+    "gwp_source": {
+      "value": null,
+      "any_ok": true
+    },
+    "base_year": {
+      "value": null,
+      "any_ok": true
+    },
+    "third_party_verified": "true",
+    "assurance_level": {
+      "value": null,
+      "any_ok": true
+    },
+    "verifier_name": "PwC",
+    "sbti_status": {
+      "value": null,
+      "any_ok": true
+    },
+    "target_reduction_pct": {
+      "value": null,
+      "any_ok": true
+    },
+    "target_year": {
+      "value": null,
+      "any_ok": true
+    }
+  },
+  "notes": {
+    "source": "Fortescue FY25 ESG databook (iron ore mining, Australia), .xlsx. Answer key hand-checked by Claude from the published file, not confirmed by the company. File fetched with samples/fetch_real_files.py.",
+    "patterns": [
+      "Unit 'mtCO2-e' means MILLION tonnes (Scope 1 = 2.64 -> 2,640,000 t)",
+      "Fiscal year FY25 = 1 July 2024 to 30 June 2025",
+      "Values rounded to 2 decimals of Mt (Scope 2 known only to about +/-5,000 t)",
+      "Scope 3 dominated by Category 10 (steelmaking, 269 Mt)",
+      "Assurance differs by scope: Scope 1/2 reasonable, Scope 3 limited (PwC)",
+      "Energy in GJ only (42,891,755 GJ)"
+    ]
+  }
+}

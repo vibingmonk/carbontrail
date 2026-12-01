@@ -185,17 +185,15 @@ Four fictional supplier bundles with known answers and deliberate traps are scor
 
 The one miss (a calculated total using the wrong Scope 2 method) was scored Low and flagged by the sum rule. Caveat: these are short, tidy test files; the next eval needs 3–5 real anonymised supplier packs with hand-checked answers.
 
-**Real public files** (same model; answer keys hand-checked from the published documents; files fetched with `samples/fetch_real_files.py`):
+**Real public files:** 10 published company documents (PDF reports, Excel databooks incl. `.xls` and `.xlsm`, Japanese-only workbooks, an investor deck), same model, answer keys hand-checked from the documents. Present correct 119/127 (94%), absent → not found 79/83 (95%), High actually right 75/80 (94%). Per-company results, document links and traps: [eval-results.md](eval-results.md).
 
-| Bundle | What made it hard | Present correct | Absent → not found | High actually right |
-| --- | --- | --- | --- | --- |
-| Trivium Packaging (106-page PDF report + assurance statement) | Older year's block above 2024 figures, Scope 3 restatement, two-column layout | 19/19 | 4/4 | 16/16 |
-| AngloGold Ashanti (18-sheet `.xls` databook), before parser fix | Year header not detected; kt / t / PJ units; "direct/indirect" instead of "Scope 1/2" | 8/9 (missed Scope 1 and 2) | 10/10 | 6/6 |
-| Same, after parser fix | – | 9/9 | 10/10 | 7/7 |
+Lessons:
+- **The checking code itself needs a sanity check.** "mtCO2e" means metric tonnes for some reporters and million tonnes for others; always assuming million turned correct values into 157 billion tonnes that still scored High, and the sum rules passed because everything was scaled equally. Fixed by resolving the unit from evidence, flagging inferred units, and a magnitude check (wrong Highs 12 → 5).
+- **Reading the files was a bigger risk than the model**: a dropped year header made the model miss Scope 1 and 2 in one workbook.
+- **Wrong-year picks are the main remaining risk** (3 of the 4 genuine wrong Highs).
+- A wrong "not found" is a silent miss, and calculated values need recomputing in code (a total-energy sum was off by ~1% and came out Medium).
 
-Lessons: the weak point was reading the files, not the model; a wrong "not found" is the most dangerous miss because nothing flags it; calculated values need recomputing in code (a total-energy sum was off by ~1% and came out Medium).
-
-**Why that is not yet enough:** 69 of 69 High answers correct is encouraging, but with a sample this small the true error rate could still be up to ~4%. "Safe to approve without looking" needs a larger, real sample.
+**Why that is not yet enough:** 94% of High answers right, on 10 documents, is enough to find failure modes, not to promise an error rate. "Safe to approve without looking" needs the wrong-year cases fixed and a larger sample, ideally with answers confirmed by the suppliers.
 
 **Proposed release bar** (to be agreed, see open question 6):
 

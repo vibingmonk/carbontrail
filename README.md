@@ -37,25 +37,27 @@ Large brands ask hundreds of suppliers for their greenhouse-gas emissions every 
 | Values absent, correctly "not found" | 19 / 19 |
 | High-confidence answers actually right | 69 / 69 |
 
-**Real public files**, where the interesting lessons were:
+**10 real, published company documents**, where the interesting lessons were: PDF reports, Excel databooks (including legacy `.xls` and macro-enabled `.xlsm`), Japanese-only workbooks and an investor slide deck, from packaging, glass, mining, chemicals, office equipment and tyre companies. Same model:
 
-| File | Values correct | High actually right |
-|---|---|---|
-| Trivium Packaging – 106-page sustainability report + assurance statement (PDF) | 19 / 19 | 16 / 16 |
-| AngloGold Ashanti – 18-sheet ESG databook (Excel), **before** parser fix | 8 / 9 – **missed Scope 1 and 2** | 6 / 6 |
-| Same workbook, **after** parser fix | 9 / 9 | 7 / 7 |
+| | Result |
+|---|---|
+| Values present in the files, correct | **119 / 127 (94%)** |
+| Values absent, correctly "not found" | **79 / 83 (95%)** |
+| High-confidence answers actually right | **75 / 80 (94%)** |
+
+Full per-company results, document links and traps: **[docs/eval-results.md](docs/eval-results.md)**. The source documents are not stored in this repo; they're linked there and downloaded from the publishers by a script.
 
 What the real files taught me:
-- **The weak point was reading the files, not the model.** The spreadsheet's year header row wasn't recognised, so rows reached the model without years or units. One parser fix, and it found both values.
-- **Across both real files, nothing wrong was ever marked High.**
-- **A wrong "not found" is the most dangerous miss**, because nothing flags it. That is the next thing to harden.
+- **Testing found a bug that made wrong numbers look trustworthy, and it was in my code, not the model.** "mtCO2e" means *metric* tonnes in one company's report and *million* tonnes in another's. The checking code always assumed million, so correct values became 157 billion tonnes and still scored High. The totals check didn't catch it, because everything was scaled the same way. After the fix (resolve the unit from evidence, flag guesses for review, add a magnitude sanity check), correct values went from 83% to 94% and wrong Highs from 12 to 5.
+- **Reading the files was a bigger risk than the model.** In one spreadsheet the parser dropped the year headers, so the model missed Scope 1 and 2 entirely. One parser fix, and it found both.
+- **Picking the wrong year is the main remaining risk.** A report that publishes last year's Scope 3 alongside this year's other figures fooled the model, with high confidence. That's the next thing to fix.
 
 ## Honest limits
 
 - A prototype, not a product: no supplier accounts, no integration with downstream systems.
-- Two real document packs prove the approach works; they don't prove it's safe. Before promising "High = approve without looking", I'd want 5+ real packs per format with answers confirmed by the suppliers.
-- Answer keys for the real files were checked by hand from the published documents.
-- Known gaps: calculated totals are not yet re-computed by code, PDF two-column layouts split sentences across pieces, and the document cache isn't used yet (cost). See [docs/core-logic.md](docs/core-logic.md).
+- 10 real documents are enough to find failure modes, not to promise an error rate. "High = approve without looking" isn't safe yet: 4 of 80 High answers were genuinely wrong.
+- Answer keys for the real files were checked by hand from the published documents, not confirmed by the companies. One model, one run per document.
+- Known gaps: wrong-year picks, calculated totals not yet re-computed by code, quotes in Japanese files rarely verified, PDF two-column layouts split sentences, and the document cache isn't used yet (cost). See [docs/core-logic.md](docs/core-logic.md).
 
 ---
 

@@ -1,0 +1,53 @@
+{
+  "fields": {
+    "supplier_name": "Ardagh Metal Packaging",
+    "reporting_year": "2024",
+    "reporting_period_end": "2024-12-31",
+    "consolidation_approach": {
+      "value": null,
+      "any_ok": true
+    },
+    "boundary_description": {
+      "value": null,
+      "any_ok": true
+    },
+    "scope1_tco2e": 157506,
+    "scope2_location_tco2e": 254275,
+    "scope2_market_tco2e": 196744,
+    "scope3_total_tco2e": 2132911,
+    "scope3_cat1_tco2e": 1931416,
+    "scope3_cat4_tco2e": 97839,
+    "total_emissions_tco2e": 2487161,
+    "customer_allocated_tco2e": null,
+    "allocation_method": null,
+    "customer_revenue_share_pct": null,
+    "total_energy_mwh": 1687241,
+    "renewable_electricity_pct": 30,
+    "ghg_standard": "GHG Protocol",
+    "emission_factor_sources": {
+      "value": null,
+      "any_ok": true
+    },
+    "gwp_source": {
+      "value": null,
+      "any_ok": true
+    },
+    "base_year": "2020",
+    "third_party_verified": "true",
+    "assurance_level": "Limited",
+    "verifier_name": "RISE (Research Institutes of Sweden)",
+    "sbti_status": "Targets validated",
+    "target_reduction_pct": 42,
+    "target_year": "2030"
+  },
+  "notes": {
+    "source": "Ardagh Metal Packaging 2024 sustainability report (aluminium cans), PDF. Answer key hand-checked by Claude from the published file, not confirmed by the company. File fetched with samples/fetch_real_files.py.",
+    "patterns": [
+      "Unit 'mtCO2e' means METRIC tonnes here (opposite of Fortescue)",
+      "Scope 3 table numbered by list position: row '3. Upstream transportation' is GHG Category 4",
+      "Two totals (location- and market-based); market-based matches S1+S2(market)+S3",
+      "Renewable share of electricity 30% vs of total energy 16%",
+      "2023 comparison column next to 2024"
+    ]
+  }
+}

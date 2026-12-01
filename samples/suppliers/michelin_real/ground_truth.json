@@ -1,0 +1,64 @@
+{
+  "fields": {
+    "supplier_name": "Michelin",
+    "reporting_year": {
+      "value": null,
+      "any_ok": true
+    },
+    "reporting_period_end": {
+      "value": null,
+      "any_ok": true
+    },
+    "consolidation_approach": null,
+    "boundary_description": {
+      "value": null,
+      "any_ok": true
+    },
+    "scope1_tco2e": null,
+    "scope2_location_tco2e": null,
+    "scope2_market_tco2e": null,
+    "scope3_total_tco2e": null,
+    "scope3_cat1_tco2e": null,
+    "scope3_cat4_tco2e": null,
+    "total_emissions_tco2e": null,
+    "customer_allocated_tco2e": null,
+    "allocation_method": null,
+    "customer_revenue_share_pct": null,
+    "total_energy_mwh": null,
+    "renewable_electricity_pct": {
+      "value": null,
+      "any_ok": true
+    },
+    "ghg_standard": null,
+    "emission_factor_sources": null,
+    "gwp_source": null,
+    "base_year": "2019",
+    "third_party_verified": {
+      "value": null,
+      "any_ok": true
+    },
+    "assurance_level": {
+      "value": null,
+      "any_ok": true
+    },
+    "verifier_name": {
+      "value": null,
+      "any_ok": true
+    },
+    "sbti_status": "Targets validated",
+    "target_reduction_pct": {
+      "value": null,
+      "any_ok": true
+    },
+    "target_year": "2030"
+  },
+  "notes": {
+    "source": "Michelin ESG roadshow investor deck (tyres), slide deck as PDF. Answer key hand-checked by Claude from the published file, not confirmed by the company. File fetched with samples/fetch_real_files.py.",
+    "patterns": [
+      "Investor deck with percentages and targets but no absolute emissions figures: tests that nothing is invented",
+      "Slide layout scatters labels from numbers ('-47% -37% CO2 emissions' with 'Results / Ambitions' elsewhere)",
+      "Targets validated by SBTi in June 2024; base year 2019; headline Scope 1&2 target is likely -47% by 2030 but the slide is ambiguous",
+      "Title and one slide are images"
+    ]
+  }
+}

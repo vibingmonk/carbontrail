@@ -20,12 +20,44 @@ _UNIT_FACTORS = {
     "metric tons co2e": ("tCO2e", 1.0), "tonnes co2e": ("tCO2e", 1.0), "t co2e": ("tCO2e", 1.0),
     "kgco2e": ("tCO2e", 1e-3), "kg": ("tCO2e", 1e-3), "kg co2e": ("tCO2e", 1e-3),
     "ktco2e": ("tCO2e", 1e3), "kt": ("tCO2e", 1e3), "kt co2e": ("tCO2e", 1e3),
-    "mtco2e": ("tCO2e", 1e6), "mt co2e": ("tCO2e", 1e6), "million tonnes co2e": ("tCO2e", 1e6),
+    "million tonnes co2e": ("tCO2e", 1e6), "million tonnes": ("tCO2e", 1e6),
+    "million t co2e": ("tCO2e", 1e6), "megatonnes co2e": ("tCO2e", 1e6), "megatonnes": ("tCO2e", 1e6),
+    # "mtCO2e" is NOT listed: it means metric tonnes for some reporters and million tonnes for
+    # others, so it is resolved from the evidence in _resolve_mt() instead of a fixed factor.
     # energy, to MWh
     "mwh": ("MWh", 1.0), "kwh": ("MWh", 1e-3), "gwh": ("MWh", 1e3), "twh": ("MWh", 1e6),
     "gj": ("MWh", 1 / 3.6), "tj": ("MWh", 1000 / 3.6),
     "%": ("%", 1.0), "percent": ("%", 1.0),
 }
+
+
+# Sanity bounds: no single company reports more than this. A value above it is a unit or
+# scaling error, whatever the cause (consistent scaling passes the sum rules, so this is
+# the check that catches it). For reference, the largest corporate footprints are ~1-2 Gt.
+PLAUSIBLE_MAX = {"tCO2e": 2e9, "MWh": 5e9}
+
+_AMBIGUOUS_MT = {"mt", "mtco2e", "mt co2e", "mtco2", "mt co2", "mtco2 e", "mt co2 e"}
+
+
+def _resolve_mt(n: float, raw_unit: str, quote: str) -> tuple[float, str, Optional[str]]:
+    """Pick the factor for an 'mt' unit: metric tonnes (1) or million tonnes (1e6).
+    Returns (factor, reason, issue); issue is set when the reading had to be inferred."""
+    text = f"{raw_unit} {quote}".lower()
+    if re.search(r"\bmillion\b|\bmio\b|\bmega", text):
+        factor, how = 1e6, "the source says million"
+    elif re.match(r"^\s*Mt", raw_unit):  # SI spelling: capital M, lower-case t = megatonnes
+        factor, how = 1e6, "'Mt' is the SI symbol for megatonnes"
+    else:
+        factor, how = 1e6, None
+    if n * factor > PLAUSIBLE_MAX["tCO2e"]:
+        # As million tonnes this would be impossible: the unit means metric tonnes,
+        # or the model already converted the number. Either way, take it as tonnes.
+        return 1.0, f"Read '{raw_unit}' as metric tonnes (as million tonnes it would be implausibly large).", \
+            f"Unit '{raw_unit}' can mean metric or million tonnes; read as metric tonnes – please confirm."
+    if how:
+        return factor, f"Read '{raw_unit}' as million tonnes ({how}).", None
+    return factor, f"Read '{raw_unit}' as million tonnes.", \
+        f"Unit '{raw_unit}' can mean metric or million tonnes; read as million tonnes – please confirm."
 
 
 def _unit_key(u: str) -> str:
@@ -91,7 +123,14 @@ def normalize(field: FieldDef, r: FieldResult) -> None:
             r.value = raw
             return
         unit_in = r.raw_unit or ("%" if field.type == "percent" else None)
-        conv, problem = convert(n, unit_in, field.unit)
+        if unit_in and field.unit == "tCO2e" and _unit_key(unit_in) in _AMBIGUOUS_MT:
+            factor, why, issue = _resolve_mt(n, unit_in, r.quote or "")
+            conv, problem = n * factor, None
+            r.reasons.append(why)
+            if issue:
+                r.issues.append(issue)
+        else:
+            conv, problem = convert(n, unit_in, field.unit)
         if problem:
             r.issues.append(problem)
         if conv is None:
@@ -99,6 +138,10 @@ def normalize(field: FieldDef, r: FieldResult) -> None:
             return
         if conv != n:
             r.reasons.append(f"Converted {_fmt_num(n)} {unit_in} → {_fmt_num(conv)} {field.unit}.")
+        limit = PLAUSIBLE_MAX.get(field.unit or "")
+        if limit and abs(conv) > limit:
+            r.issues.append(f"{_fmt_num(conv)} {field.unit} is implausibly large for one company; "
+                            "check the unit (e.g. kg vs t, metric vs million tonnes).")
         if field.type == "percent" and not (0 <= conv <= 100):
             r.issues.append("Percentage outside 0–100.")
         if field.type == "number" and conv < 0:
@@ -229,5 +272,7 @@ def score(r: FieldResult, chunks: dict[str, Chunk]) -> None:
         s = min(s, 0.6)
     # each validation issue lowers confidence
     s *= 0.75 ** len(r.issues)
+    if any("implausibly large" in i for i in r.issues):
+        s = min(s, 0.4)  # an impossible magnitude is never more than Low
     r.confidence = round(max(0.0, min(1.0, s)), 2)
     r.band = "high" if r.confidence >= 0.85 else "medium" if r.confidence >= 0.6 else "low"

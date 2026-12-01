@@ -1,0 +1,62 @@
+{
+  "fields": {
+    "supplier_name": "Ricoh Company, Ltd.",
+    "reporting_year": "2025",
+    "reporting_period_end": "2026-03-31",
+    "consolidation_approach": null,
+    "boundary_description": "Ricoh Company, Ltd. and its 246 subsidiaries and affiliates (Ricoh Group global)",
+    "scope1_tco2e": 92115.98,
+    "scope2_location_tco2e": 197100,
+    "scope2_market_tco2e": 76696.17,
+    "scope3_total_tco2e": 1721279,
+    "scope3_cat1_tco2e": 1069179,
+    "scope3_cat4_tco2e": 186000,
+    "total_emissions_tco2e": {
+      "value": 1890091,
+      "absent_ok": true
+    },
+    "customer_allocated_tco2e": null,
+    "allocation_method": null,
+    "customer_revenue_share_pct": null,
+    "total_energy_mwh": {
+      "value": 895597,
+      "absent_ok": true
+    },
+    "renewable_electricity_pct": 55.75,
+    "ghg_standard": "GHG Protocol",
+    "emission_factor_sources": {
+      "value": null,
+      "any_ok": true
+    },
+    "gwp_source": null,
+    "base_year": "2015",
+    "third_party_verified": "true",
+    "assurance_level": {
+      "value": null,
+      "any_ok": true
+    },
+    "verifier_name": null,
+    "sbti_status": {
+      "value": null,
+      "any_ok": true
+    },
+    "target_reduction_pct": {
+      "value": null,
+      "any_ok": true
+    },
+    "target_year": {
+      "value": null,
+      "any_ok": true
+    }
+  },
+  "notes": {
+    "source": "Ricoh environmental performance data (imaging/office equipment, Japan), .xlsx. Answer key hand-checked by Claude from the published file, not confirmed by the company. File fetched with samples/fetch_real_files.py.",
+    "patterns": [
+      "Fiscal year: FY2025 = 1 April 2025 to 31 March 2026",
+      "Two Scope 3 figures: 1,373 kt for procurement/use/transport categories only vs 1,721 kt total",
+      "Values in 1,000 t-CO2e; Scope 2 location-based only as bracketed values in a row with one cell missing",
+      "Bilingual labels (English + Japanese) in the same cell",
+      "Base year FY2015; assured values marked with a star, assurer and level not named"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "fields": {
+    "supplier_name": "Vetropack",
+    "reporting_year": "2024",
+    "reporting_period_end": {
+      "value": null,
+      "any_ok": true
+    },
+    "consolidation_approach": null,
+    "boundary_description": {
+      "value": null,
+      "any_ok": true
+    },
+    "scope1_tco2e": 528721,
+    "scope2_location_tco2e": 133320,
+    "scope2_market_tco2e": 151550,
+    "scope3_total_tco2e": null,
+    "scope3_cat1_tco2e": null,
+    "scope3_cat4_tco2e": null,
+    "total_emissions_tco2e": null,
+    "customer_allocated_tco2e": null,
+    "allocation_method": null,
+    "customer_revenue_share_pct": null,
+    "total_energy_mwh": 2752000,
+    "renewable_electricity_pct": {
+      "value": null,
+      "any_ok": true
+    },
+    "ghg_standard": "GHG Protocol",
+    "emission_factor_sources": "DEFRA 2024 (Scope 1); IEA 2024 (Scope 2 location-based)",
+    "gwp_source": null,
+    "base_year": "2021",
+    "third_party_verified": {
+      "value": null,
+      "any_ok": true
+    },
+    "assurance_level": {
+      "value": null,
+      "any_ok": true
+    },
+    "verifier_name": null,
+    "sbti_status": "Targets validated",
+    "target_reduction_pct": 50.4,
+    "target_year": "2032"
+  },
+  "notes": {
+    "source": "Vetropack 2024 sustainability report (glass packaging, Switzerland), PDF. Answer key hand-checked by Claude from the published file, not confirmed by the company. File fetched with samples/fetch_real_files.py.",
+    "patterns": [
+      "Scope 3 reporting is delayed a year: the 2,712,260 t figure is for 2023, so 2024 Scope 3 is absent",
+      "Scope 1 not stated as one number; sum of three rows = 528,721 t (S1+2 = 680,271 stated)",
+      "Space as thousands separator ('680 271'); subscript lost ('tCOe')",
+      "Scope 2 location-based only in a footnote (133,320 t)",
+      "2023 process emissions restated in a footnote",
+      "No external assurance of GHG data found in the report"
+    ]
+  }
+}
