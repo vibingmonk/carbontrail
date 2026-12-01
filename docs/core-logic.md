@@ -144,7 +144,7 @@ So any value can be traced back and reproduced later, even after the parser, pro
 
 - **Hostile files:** macro-enabled files, zip bombs and malformed PDFs are parsed in a sandbox with size and time limits, after a virus scan. Macros are never run.
 - **Prompt injection:** document text is always treated as data (already in the ground rules and tested in evals); checks in code limit the damage of any that gets through.
-- **Data handling:** each supplier's data is isolated; model providers must not train on it or retain it; retention period and data residency follow the data policy (see open question 1).
+- **Data handling:** each supplier's data is isolated; model providers must not train on it or retain it; retention period and data residency follow the buyer's data policy.
 - **Observability:** log per field the check results, confidence reasons, latency and cost, and per submission the total cost.
 - **Feedback loop:** supplier accept/edit decisions are collected as labelled data to re-tune confidence weights and grow the eval set.
 
@@ -195,7 +195,7 @@ Lessons:
 
 **Why that is not yet enough:** 94% of High answers right, on 10 documents, is enough to find failure modes, not to promise an error rate. "Safe to approve without looking" needs the wrong-year cases fixed and a larger sample, ideally with answers confirmed by the suppliers.
 
-**Proposed release bar** (to be agreed, see open question 6):
+**Proposed release bar** (to be agreed):
 
 - High actually right ≥ 98% on ≥ 300 fields from ≥ 5 real anonymised supplier packs, kept separate from the files used to tune prompts.
 - No invented values on absent fields.
@@ -232,16 +232,3 @@ On a cloud platform, the same interface would point at that platform's model ser
 Running cost is small: for a hypothetical buyer with ~400 suppliers submitting twice a year, model usage is roughly $40–$2,500 a year depending on model tier.
 
 Code: `backend/app/llm/`, `backend/models.json`
-
-## Open questions before building
-
-Questions 1 and 5 shape the architecture and should be answered first; each question needs an owner and a decide-by date.
-
-1. **Approved models:** which models can process supplier documents under the buyer's data policy (a cloud provider's model service, a direct API, an internal gateway)?
-2. **Document parsing:** keep our own parsers, or use a managed document-intelligence service for PDFs and scans?
-3. **Large documents:** cap pages per submission, or add a search step for 100+ page reports?
-4. **Routing:** cheap model first, larger model only for Low/Medium fields – worth the extra complexity?
-5. **Where approved data lands:** which system of record (a data warehouse, an existing Scope 3 tool) and in what format?
-6. **Eval ownership:** who maintains the test bundles, and which accuracy and calibration bars gate a release?
-7. **Supplier access:** guest accounts, or upload links without accounts?
-8. **Human review:** should Low-confidence fields also go to an analyst on the buyer's side before acceptance?

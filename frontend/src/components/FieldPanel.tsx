@@ -105,6 +105,12 @@ function FieldCard(p: Props & { f: FieldDef }) {
     );
   }
 
+  const ext = (file: string) => file.split(".").pop() ?? "";
+  const readAs =
+    r?.raw_value && (r.value ?? "").replace(/,/g, "") !== r.raw_value.replace(/,/g, "")
+      ? `${r.raw_value}${r.raw_unit ? " " + r.raw_unit : ""}`
+      : null;
+
   return (
     <div className={`fcard ${active ? "active" : ""} st-${st.action}`} onClick={() => p.onSelect(f.key)}>
       <div className="fcard-top">
@@ -115,92 +121,133 @@ function FieldCard(p: Props & { f: FieldDef }) {
         {loading ? (
           <span className="badge shimmer-badge">Reading…</span>
         ) : r ? (
-          <span className={`badge band-${band}`}>
-            {band === "missing" ? "Not found" : `${BAND_LABEL[band]} · ${Math.round(r.confidence * 100)}%`}
+          <span className={`badge band-${band}`} title="Confidence, decided by code checks">
+            <i className="dot" />
+            {BAND_LABEL[band]}
+            {band !== "missing" && <span className="pct">{Math.round(r.confidence * 100)}%</span>}
           </span>
         ) : null}
       </div>
       <div className="fcard-input">
-        {loading ? <div className="shimmer" /> : input}
-        {f.unit && <span className="unit">{f.unit}</span>}
-        {st.action === "accepted" ? (
-          <span className="pill ok">✓</span>
-        ) : st.action === "edited" ? (
-          <span className="pill edited">Edited</span>
-        ) : st.value && !loading ? (
-          <button
-            className="accept"
-            title="Accept"
-            onClick={(e) => {
-              e.stopPropagation();
-              p.onAccept(f.key);
-            }}
-          >
-            ✓
-          </button>
-        ) : null}
+        {loading ? (
+          <div className="shimmer" />
+        ) : (
+          <div className={`input-group ${f.unit ? "has-unit" : ""}`}>
+            {input}
+            {f.unit && <span className="unit">{f.unit}</span>}
+          </div>
+        )}
+        <div className="act-slot">
+          {st.action === "accepted" ? (
+            <span className="act done" title="Accepted">✓</span>
+          ) : st.action === "edited" ? (
+            <span className="act edited" title="Edited by you">✎</span>
+          ) : st.value && !loading ? (
+            <button
+              className="act accept"
+              title="Accept this value"
+              onClick={(e) => {
+                e.stopPropagation();
+                p.onAccept(f.key);
+              }}
+            >
+              ✓
+            </button>
+          ) : null}
+        </div>
       </div>
-      {!active && r && r.issues.length > 0 && <div className="issue-hint">⚠ {r.issues[0]}</div>}
+      {!active && r && r.issues.length > 0 && (
+        <div className="issue-hint" title={r.issues.join("\n")}>
+          ⚠ {r.issues[0]}
+        </div>
+      )}
       {active && (
         <div className="fcard-detail" onClick={(e) => e.stopPropagation()}>
-          {f.description && <div className="muted small">{f.description}</div>}
+          {f.description && <p className="fd-desc">{f.description}</p>}
           {r && r.status !== "not_found" && (
             <>
-              <div className="small status-line">
+              <div className={`fd-status s-${r.status}`}>
+                <i className="dot" />
                 {r.status === "found" ? "Stated in the files" : r.status === "derived" ? "Calculated from other figures" : "Files disagree"}
-                {r.raw_value && (r.value ?? "").replace(/,/g, "") !== r.raw_value.replace(/,/g, "") && (
-                  <span className="muted"> · read as “{r.raw_value} {r.raw_unit}”</span>
-                )}
+                {readAs && <span className="muted"> · read as “{readAs}”</span>}
               </div>
-              {r.reasoning && <div className="reasoning">{r.reasoning}</div>}
-              <ul className="checks">
-                {r.reasons.map((x, i) => (
-                  <li key={"r" + i} className="ok">✓ {x}</li>
-                ))}
-                {r.issues.map((x, i) => (
-                  <li key={"i" + i} className="bad">⚠ {x}</li>
-                ))}
-              </ul>
-              <div className="sources">
-                {r.source_chunk_ids.map((cid) => {
-                  const c = p.chunks[cid];
-                  return c ? (
-                    <button key={cid} className="source-chip" onClick={() => p.onShowSource(f.key, cid)}>
-                      <span className={`file-ext ext-${c.file.split(".").pop()}`}>{c.file.split(".").pop()}</span>
-                      {c.file} › {c.location}
-                    </button>
-                  ) : null;
-                })}
-              </div>
-              {r.alternatives.length > 0 && (
-                <div className="alts">
-                  <div className="small muted">Other values found:</div>
-                  {r.alternatives.map((a, i) => (
-                    <div key={i} className="alt">
-                      <div>
-                        <b>
-                          {a.value} {a.unit}
-                        </b>
-                        {a.chunk_id && p.chunks[a.chunk_id] && (
-                          <button className="link-btn small" onClick={() => p.onShowSource(f.key, a.chunk_id!)}>
-                            {p.chunks[a.chunk_id].file} › {p.chunks[a.chunk_id].location}
-                          </button>
-                        )}
-                      </div>
-                      {a.note && <div className="small">{a.note}</div>}
-                      {a.value && (
-                        <button className="small-btn" onClick={() => p.onChange(f.key, a.value!)}>
-                          Use this value
+              {r.reasoning && (
+                <section>
+                  <h4 className="fd-h">Why</h4>
+                  <p className="reasoning">{r.reasoning}</p>
+                </section>
+              )}
+              {r.reasons.length + r.issues.length > 0 && (
+                <section>
+                  <h4 className="fd-h">Checks</h4>
+                  <ul className="checks">
+                    {r.issues.map((x, i) => (
+                      <li key={"i" + i} className="bad">
+                        <span className="ic">!</span>
+                        {x}
+                      </li>
+                    ))}
+                    {r.reasons.map((x, i) => (
+                      <li key={"r" + i} className="ok">
+                        <span className="ic">✓</span>
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {r.source_chunk_ids.some((cid) => p.chunks[cid]) && (
+                <section>
+                  <h4 className="fd-h">Source{r.source_chunk_ids.length > 1 ? "s" : ""}</h4>
+                  <div className="sources">
+                    {r.source_chunk_ids.map((cid) => {
+                      const c = p.chunks[cid];
+                      return c ? (
+                        <button key={cid} className="source-chip" onClick={() => p.onShowSource(f.key, cid)}>
+                          <span className={`file-ext ext-${ext(c.file)}`}>{ext(c.file)}</span>
+                          <span className="src-file">{c.file}</span>
+                          <span className="src-loc">{c.location}</span>
+                          <span className="src-go">→</span>
                         </button>
-                      )}
-                    </div>
-                  ))}
-                </div>
+                      ) : null;
+                    })}
+                  </div>
+                </section>
+              )}
+              {r.alternatives.length > 0 && (
+                <section>
+                  <h4 className="fd-h">Other values found</h4>
+                  <div className="alts">
+                    {r.alternatives.map((a, i) => {
+                      const c = a.chunk_id ? p.chunks[a.chunk_id] : undefined;
+                      return (
+                        <div key={i} className="alt">
+                          <div className="alt-main">
+                            <b className="alt-val">
+                              {a.value} <span className="unit">{a.unit}</span>
+                            </b>
+                            {a.value && (
+                              <button className="small-btn" onClick={() => p.onChange(f.key, a.value!)}>
+                                Use
+                              </button>
+                            )}
+                          </div>
+                          {a.note && <div className="alt-note">{a.note}</div>}
+                          {c && (
+                            <button className="link-btn alt-src" onClick={() => p.onShowSource(f.key, a.chunk_id!)}>
+                              {c.file} › {c.location}
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
               )}
             </>
           )}
           {r && r.status === "not_found" && (
-            <div className="small muted">{r.reasoning || "Not found in the uploaded files."} Type a value or leave it blank.</div>
+            <p className="fd-desc">{r.reasoning || "Not found in the uploaded files."} Type a value or leave it blank.</p>
           )}
           <div className="fcard-actions">
             <button className="link-btn danger small" onClick={() => p.onRemove(f.key)}>
