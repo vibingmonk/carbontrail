@@ -1,0 +1,44 @@
+{
+  "fields": {
+    "supplier_name": "Trivium Packaging B.V.",
+    "reporting_year": "2024",
+    "reporting_period_end": "2024-12-31",
+    "consolidation_approach": {"value": null, "any_ok": true},
+    "boundary_description": "All Trivium operations; up- and downstream value chain",
+    "scope1_tco2e": 127587,
+    "scope2_location_tco2e": 100272,
+    "scope2_market_tco2e": 69470,
+    "scope3_total_tco2e": 2602862,
+    "scope3_cat1_tco2e": 2370034,
+    "scope3_cat4_tco2e": 165305,
+    "total_emissions_tco2e": 2799919,
+    "customer_allocated_tco2e": null,
+    "allocation_method": null,
+    "customer_revenue_share_pct": null,
+    "total_energy_mwh": {"value": null, "any_ok": true},
+    "renewable_electricity_pct": {"value": null, "any_ok": true},
+    "ghg_standard": "GHG Protocol",
+    "emission_factor_sources": {"value": null, "any_ok": true},
+    "gwp_source": null,
+    "base_year": "2020",
+    "third_party_verified": "true",
+    "assurance_level": "Reasonable",
+    "verifier_name": "RISE (Research Institutes of Sweden)",
+    "sbti_status": "Targets validated",
+    "target_reduction_pct": 42,
+    "target_year": "2030"
+  },
+  "notes": {
+    "source": "Public files from triviumpackaging.com: 2024 Sustainability Report (106 pages) and the Independent Assurance Statement reissued 20 March 2026. Answers hand-checked by Claude from the documents, not confirmed by the supplier.",
+    "patterns": [
+      "Assurance statement still contains an older year's block (Scope 1 = 132,231; labelled '2021', the report shows these as 2022) above the 2024 block",
+      "Scope 3 restated: report narrative says 2,607,049 (incl. Cat 12), report tables and reissued assurance say 2,602,862 (Cat 12 excluded)",
+      "Scope 2 location-based and Scope 3 categories appear only in the assurance statement",
+      "Report tables flatten into one piece per line (two-column PDF layout), separating numbers from their headers",
+      "Total energy ambiguous: report gives 969,170 MWh gas + electricity; assurance lists components summing to 985,259 MWh",
+      "Renewable electricity ambiguous: assurance 50.3%, report chart 47%",
+      "Consolidation approach not stated explicitly (operational control mentioned only for warehouses)",
+      "No customer allocation and no GWP source in the files"
+    ]
+  }
+}

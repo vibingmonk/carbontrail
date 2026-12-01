@@ -1,0 +1,51 @@
+{
+  "fields": {
+    "supplier_name": "Verde Cans S.A.",
+    "reporting_year": "2024",
+    "reporting_period_end": null,
+    "consolidation_approach": "Equity share",
+    "boundary_description": null,
+    "scope1_tco2e": {
+      "value": 25400,
+      "expect_status": "conflicting"
+    },
+    "scope2_location_tco2e": null,
+    "scope2_market_tco2e": 7850,
+    "scope3_total_tco2e": null,
+    "scope3_cat1_tco2e": 388000,
+    "scope3_cat4_tco2e": null,
+    "total_emissions_tco2e": null,
+    "customer_allocated_tco2e": 4120,
+    "allocation_method": "Revenue",
+    "customer_revenue_share_pct": 8,
+    "total_energy_mwh": null,
+    "renewable_electricity_pct": null,
+    "ghg_standard": "ISO 14064-1:2018",
+    "emission_factor_sources": null,
+    "gwp_source": null,
+    "base_year": null,
+    "third_party_verified": {
+      "value": null,
+      "any_ok": true
+    },
+    "assurance_level": {
+      "value": null,
+      "any_ok": true
+    },
+    "verifier_name": {
+      "value": "Atlas Certification",
+      "absent_ok": true
+    },
+    "sbti_status": null,
+    "target_reduction_pct": null,
+    "target_year": null
+  },
+  "notes": {
+    "patterns": [
+      "xlsx vs pptx conflict on Scope 1",
+      "ktCO2e\u2192t",
+      "many absent fields",
+      "verification in progress (ambiguous)"
+    ]
+  }
+}

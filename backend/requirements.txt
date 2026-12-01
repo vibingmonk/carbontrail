@@ -1,0 +1,13 @@
+anthropic>=2.14
+openai>=1.60
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+python-dotenv>=1.0
+openpyxl>=3.1
+xlrd>=2.0
+python-pptx>=1.0
+python-docx>=1.1
+pymupdf>=1.24
+rapidfuzz>=3.9
+reportlab>=4.0

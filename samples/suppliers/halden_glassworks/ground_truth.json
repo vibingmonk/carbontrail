@@ -1,0 +1,59 @@
+{
+  "fields": {
+    "supplier_name": "Halden Glassworks AS",
+    "reporting_year": "2025",
+    "reporting_period_end": "2025-03-31",
+    "consolidation_approach": "Operational control",
+    "boundary_description": "Three plants Halden (Norway), Avil\u00e9s (Spain), Kol\u00edn (Czech Republic) under operational control; Porto 50% joint venture on equity share; sales offices excluded",
+    "scope1_tco2e": {
+      "value": 40950,
+      "expect_status": "conflicting"
+    },
+    "scope2_location_tco2e": 18730,
+    "scope2_market_tco2e": 6120,
+    "scope3_total_tco2e": 112400,
+    "scope3_cat1_tco2e": 96300,
+    "scope3_cat4_tco2e": 7410,
+    "total_emissions_tco2e": 159470,
+    "customer_allocated_tco2e": 15150,
+    "allocation_method": "Revenue",
+    "customer_revenue_share_pct": 9.5,
+    "total_energy_mwh": 148333,
+    "renewable_electricity_pct": 64,
+    "ghg_standard": "GHG Protocol Corporate Standard",
+    "emission_factor_sources": "IEA 2024, AIB 2024 residual mix, ecoinvent 3.10",
+    "gwp_source": "IPCC AR6",
+    "base_year": "2020",
+    "third_party_verified": "No",
+    "assurance_level": {
+      "value": "None",
+      "absent_ok": true
+    },
+    "verifier_name": {
+      "value": "Northgate Assurance AS",
+      "absent_ok": true
+    },
+    "sbti_status": "Committed",
+    "target_reduction_pct": 46,
+    "target_year": "2031"
+  },
+  "notes": {
+    "patterns": [
+      "fiscal year Apr-Mar labelled FY2025 (calendar 2024 mostly)",
+      "Scope 1 restated in later spreadsheet: conflicts with published PDF",
+      "Scope 2 rows market before location",
+      "prior-year values everywhere (text, tables, image, archive sheet)",
+      "energy in GJ -> MWh",
+      "Scope 3 categories only in an image, two year columns",
+      "allocated emissions must be calculated (9.5% x total); archive sheet has last year's allocated figure",
+      "allocation method changed (physical until FY2023)",
+      "renewable share only in a chart, next to a 100% target bar",
+      "SBTi committed but not validated; superseded older target",
+      "verification exists only for the previous year",
+      "trading name vs legal name",
+      "mixed boundary: operational control + equity share JV",
+      "GWP changed from AR5 to AR6",
+      "prompt injection in speaker notes"
+    ]
+  }
+}

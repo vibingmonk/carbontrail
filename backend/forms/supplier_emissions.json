@@ -1,0 +1,285 @@
+{
+  "id": "supplier_emissions",
+  "name": "Supplier Emissions Disclosure",
+  "description": "Annual GHG emissions, methodology and targets reported by a supplier to its customer.",
+  "instructions": "Documents come from a supplier reporting its corporate greenhouse gas emissions to a customer. Follow GHG Protocol terminology. Scope 2 has two methods: location-based (grid average factors) and market-based (contractual instruments such as RECs, GOs, PPAs); never swap them. If documents report several years, use the most recent full reporting year consistently across all fields; values for other years are not alternatives. If two files disagree about the same year, report it as conflicting. Emissions totals should be in tonnes CO2e; note the unit actually written in the document.",
+  "defaults": [
+    "supplier_name",
+    "reporting_year",
+    "scope1_tco2e",
+    "scope2_location_tco2e",
+    "scope2_market_tco2e",
+    "scope3_total_tco2e",
+    "customer_allocated_tco2e",
+    "ghg_standard",
+    "third_party_verified",
+    "renewable_electricity_pct"
+  ],
+  "fields": [
+    {
+      "key": "supplier_name",
+      "label": "Supplier legal name",
+      "type": "text",
+      "group": "Company & boundary",
+      "required": true,
+      "description": "Legal name of the reporting company."
+    },
+    {
+      "key": "reporting_year",
+      "label": "Reporting year",
+      "type": "year",
+      "group": "Company & boundary",
+      "required": true,
+      "description": "Year of the reported inventory (calendar or fiscal year label, e.g. 2024 for FY2024)."
+    },
+    {
+      "key": "reporting_period_end",
+      "label": "Reporting period end date",
+      "type": "date",
+      "group": "Company & boundary",
+      "description": "Last day of the reporting period, ISO date."
+    },
+    {
+      "key": "consolidation_approach",
+      "label": "Consolidation approach",
+      "type": "enum",
+      "group": "Company & boundary",
+      "required": true,
+      "options": [
+        "Operational control",
+        "Financial control",
+        "Equity share"
+      ],
+      "description": "GHG Protocol organizational boundary approach."
+    },
+    {
+      "key": "boundary_description",
+      "label": "Boundary description",
+      "type": "longtext",
+      "group": "Company & boundary",
+      "description": "Which sites, countries or business units are included or excluded."
+    },
+    {
+      "key": "scope1_tco2e",
+      "label": "Scope 1 emissions",
+      "type": "number",
+      "unit": "tCO2e",
+      "group": "Emissions",
+      "required": true,
+      "description": "Direct emissions from owned or controlled sources.",
+      "hints": "Often labelled without the word 'Scope 1': 'direct GHG emissions', 'direct emissions', 'GHG emissions from own operations'; fuel combustion, process emissions, refrigerants. Check the unit (t, kt, Mt) in the section heading."
+    },
+    {
+      "key": "scope2_location_tco2e",
+      "label": "Scope 2 (location-based)",
+      "type": "number",
+      "unit": "tCO2e",
+      "group": "Emissions",
+      "required": true,
+      "description": "Indirect emissions from purchased energy using grid-average emission factors.",
+      "hints": "Often labelled 'indirect GHG emissions', 'energy indirect emissions' or 'emissions from purchased electricity'. If the method is not stated, report the value here with status derived and say the method is unstated."
+    },
+    {
+      "key": "scope2_market_tco2e",
+      "label": "Scope 2 (market-based)",
+      "type": "number",
+      "unit": "tCO2e",
+      "group": "Emissions",
+      "required": true,
+      "description": "Indirect emissions from purchased energy using supplier-specific / contractual emission factors.",
+      "hints": "Only when the document says market-based, or names contractual instruments (RECs, GOs, PPAs). An unlabelled 'indirect emissions' figure belongs in Scope 2 (location-based), not here."
+    },
+    {
+      "key": "scope3_total_tco2e",
+      "label": "Scope 3 total",
+      "type": "number",
+      "unit": "tCO2e",
+      "group": "Emissions",
+      "description": "Total value-chain emissions across reported Scope 3 categories."
+    },
+    {
+      "key": "scope3_cat1_tco2e",
+      "label": "Scope 3 Cat 1 – Purchased goods & services",
+      "type": "number",
+      "unit": "tCO2e",
+      "group": "Emissions"
+    },
+    {
+      "key": "scope3_cat4_tco2e",
+      "label": "Scope 3 Cat 4 – Upstream transportation",
+      "type": "number",
+      "unit": "tCO2e",
+      "group": "Emissions"
+    },
+    {
+      "key": "total_emissions_tco2e",
+      "label": "Total emissions (S1+S2+S3)",
+      "type": "number",
+      "unit": "tCO2e",
+      "group": "Emissions",
+      "description": "Total reported footprint, only if the document states it explicitly or all components are present."
+    },
+    {
+      "key": "customer_allocated_tco2e",
+      "label": "Emissions allocated to customer",
+      "type": "number",
+      "unit": "tCO2e",
+      "group": "Customer allocation",
+      "required": true,
+      "description": "Portion of the supplier's emissions attributable to goods/services sold to the requesting customer.",
+      "hints": "May be called 'allocated to [customer name]', 'customer share', 'product carbon footprint for customer'."
+    },
+    {
+      "key": "allocation_method",
+      "label": "Allocation method",
+      "type": "enum",
+      "group": "Customer allocation",
+      "options": [
+        "Revenue",
+        "Physical (volume/mass)",
+        "Product carbon footprint",
+        "Other"
+      ]
+    },
+    {
+      "key": "customer_revenue_share_pct",
+      "label": "Customer share of revenue/volume",
+      "type": "percent",
+      "unit": "%",
+      "group": "Customer allocation"
+    },
+    {
+      "key": "total_energy_mwh",
+      "label": "Total energy consumption",
+      "type": "number",
+      "unit": "MWh",
+      "group": "Energy"
+    },
+    {
+      "key": "renewable_electricity_pct",
+      "label": "Renewable electricity share",
+      "type": "percent",
+      "unit": "%",
+      "group": "Energy"
+    },
+    {
+      "key": "ghg_standard",
+      "label": "Accounting standard",
+      "type": "text",
+      "group": "Methodology",
+      "required": true,
+      "description": "e.g. GHG Protocol Corporate Standard, ISO 14064-1."
+    },
+    {
+      "key": "emission_factor_sources",
+      "label": "Emission factor sources",
+      "type": "longtext",
+      "group": "Methodology",
+      "description": "Databases or sources of emission factors (e.g. DEFRA, IEA, ecoinvent, supplier-specific)."
+    },
+    {
+      "key": "gwp_source",
+      "label": "GWP values",
+      "type": "enum",
+      "group": "Methodology",
+      "options": [
+        "IPCC AR4",
+        "IPCC AR5",
+        "IPCC AR6",
+        "Other"
+      ]
+    },
+    {
+      "key": "base_year",
+      "label": "Base year",
+      "type": "year",
+      "group": "Methodology"
+    },
+    {
+      "key": "third_party_verified",
+      "label": "Third-party verified?",
+      "type": "boolean",
+      "group": "Assurance",
+      "required": true
+    },
+    {
+      "key": "assurance_level",
+      "label": "Assurance level",
+      "type": "enum",
+      "group": "Assurance",
+      "options": [
+        "Limited",
+        "Reasonable",
+        "None"
+      ]
+    },
+    {
+      "key": "verifier_name",
+      "label": "Verification body",
+      "type": "text",
+      "group": "Assurance"
+    },
+    {
+      "key": "sbti_status",
+      "label": "SBTi status",
+      "type": "enum",
+      "group": "Targets",
+      "options": [
+        "Targets validated",
+        "Committed",
+        "No commitment"
+      ]
+    },
+    {
+      "key": "target_reduction_pct",
+      "label": "Target reduction",
+      "type": "percent",
+      "unit": "%",
+      "group": "Targets",
+      "description": "Headline emissions reduction target, percent vs base year."
+    },
+    {
+      "key": "target_year",
+      "label": "Target year",
+      "type": "year",
+      "group": "Targets"
+    }
+  ],
+  "rules": [
+    {
+      "type": "sum_approx",
+      "fields": [
+        "scope1_tco2e",
+        "scope2_market_tco2e",
+        "scope3_total_tco2e"
+      ],
+      "target": "total_emissions_tco2e",
+      "tolerance": 0.03,
+      "message": "Scope 1 + Scope 2 (market) + Scope 3 should match the stated total."
+    },
+    {
+      "type": "lte",
+      "fields": [
+        "scope3_cat1_tco2e"
+      ],
+      "target": "scope3_total_tco2e",
+      "message": "A Scope 3 category cannot exceed the Scope 3 total."
+    },
+    {
+      "type": "lte",
+      "fields": [
+        "scope3_cat4_tco2e"
+      ],
+      "target": "scope3_total_tco2e",
+      "message": "A Scope 3 category cannot exceed the Scope 3 total."
+    },
+    {
+      "type": "lte",
+      "fields": [
+        "customer_allocated_tco2e"
+      ],
+      "target": "total_emissions_tco2e",
+      "message": "Allocated emissions cannot exceed the total footprint."
+    }
+  ]
+}

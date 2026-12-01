@@ -1,0 +1,44 @@
+{
+  "fields": {
+    "supplier_name": "AngloGold Ashanti",
+    "reporting_year": "2021",
+    "reporting_period_end": {"value": null, "any_ok": true},
+    "consolidation_approach": null,
+    "boundary_description": {"value": null, "any_ok": true},
+    "scope1_tco2e": 1191710.53,
+    "scope2_location_tco2e": {"value": null, "any_ok": true},
+    "scope2_market_tco2e": {"value": null, "any_ok": true},
+    "scope3_total_tco2e": 807973.17,
+    "scope3_cat1_tco2e": 479680.88,
+    "scope3_cat4_tco2e": 29492.76,
+    "total_emissions_tco2e": {"value": 2188285.42, "absent_ok": true},
+    "customer_allocated_tco2e": null,
+    "allocation_method": null,
+    "customer_revenue_share_pct": null,
+    "total_energy_mwh": 6122530.7,
+    "renewable_electricity_pct": {"value": null, "any_ok": true},
+    "ghg_standard": {"value": null, "any_ok": true},
+    "emission_factor_sources": null,
+    "gwp_source": null,
+    "base_year": null,
+    "third_party_verified": {"value": null, "any_ok": true},
+    "assurance_level": {"value": null, "any_ok": true},
+    "verifier_name": {"value": "Ernst & Young Inc.", "absent_ok": true},
+    "sbti_status": null,
+    "target_reduction_pct": null,
+    "target_year": null
+  },
+  "notes": {
+    "source": "AngloGold Ashanti 2021 ESG and sustainability data workbook (AGA-SR21-workbook.xls, provided by the user; public at aga-reports.com). Converted .xls -> .xlsx keeping cell positions. Answers hand-checked by Claude, not confirmed by the company.",
+    "patterns": [
+      "Real multi-sheet databook (18 sheets, ~1,300 rows); emissions on one sheet among many",
+      "Scope 1/2 in kilotonnes, Scope 3 in tonnes, energy in petajoules (PJ not in the normaliser's list)",
+      "Year header row (Indicator | 2021 | 2020 ...) not detected by the parser, so rows carry no year labels",
+      "Some rows miss their 2021 cell, so the first number shown is 2020",
+      "'Including' and 'excluding sold assets' figures for every year",
+      "Scope 2 labelled only 'Indirect GHG emissions' (method not stated)",
+      "'GHG emissions' group total (1,380 kt) is Scope 1+2 only, not the full footprint",
+      "Total emissions not stated; Scope 1+2+3 = 2,188,285 t"
+    ]
+  }
+}

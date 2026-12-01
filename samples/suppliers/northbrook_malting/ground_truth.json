@@ -1,0 +1,39 @@
+{
+  "fields": {
+    "supplier_name": "Northbrook Malting Co.",
+    "reporting_year": "2024",
+    "reporting_period_end": "2024-12-31",
+    "consolidation_approach": "Operational control",
+    "boundary_description": "Four malting plants in Burton (UK), Ghent (Belgium), Bamberg (Germany), Kalisz (Poland); head office excluded",
+    "scope1_tco2e": 18450,
+    "scope2_location_tco2e": 9820,
+    "scope2_market_tco2e": 3140,
+    "scope3_total_tco2e": 142300,
+    "scope3_cat1_tco2e": 118900,
+    "scope3_cat4_tco2e": 9750,
+    "total_emissions_tco2e": 163890,
+    "customer_allocated_tco2e": 21306,
+    "allocation_method": "Physical (volume/mass)",
+    "customer_revenue_share_pct": 13,
+    "total_energy_mwh": 96400,
+    "renewable_electricity_pct": 72,
+    "ghg_standard": "GHG Protocol Corporate Standard",
+    "emission_factor_sources": "DEFRA/DESNZ 2024, IEA 2023, ecoinvent 3.10, supplier-specific",
+    "gwp_source": "IPCC AR6",
+    "base_year": "2019",
+    "third_party_verified": "Yes",
+    "assurance_level": "Limited",
+    "verifier_name": "Meridian Assurance Services",
+    "sbti_status": "Targets validated",
+    "target_reduction_pct": 42,
+    "target_year": "2030"
+  },
+  "notes": {
+    "patterns": [
+      "values spread over 3 files",
+      "FY2023 distractor column",
+      "chart",
+      "fraction\u2192%"
+    ]
+  }
+}

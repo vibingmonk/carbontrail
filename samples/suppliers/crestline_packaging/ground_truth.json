@@ -1,0 +1,48 @@
+{
+  "fields": {
+    "supplier_name": "Crestline Packaging Ltd",
+    "reporting_year": "2024",
+    "reporting_period_end": "2024-06-30",
+    "consolidation_approach": "Financial control",
+    "boundary_description": "All corrugated-board and label sites under financial control; two divested sites included until sale",
+    "scope1_tco2e": 6210,
+    "scope2_location_tco2e": 4880,
+    "scope2_market_tco2e": 1050,
+    "scope3_total_tco2e": 61900,
+    "scope3_cat1_tco2e": 52400,
+    "scope3_cat4_tco2e": null,
+    "total_emissions_tco2e": {
+      "value": 69160,
+      "derived_ok": true
+    },
+    "customer_allocated_tco2e": null,
+    "allocation_method": null,
+    "customer_revenue_share_pct": null,
+    "total_energy_mwh": 31200,
+    "renewable_electricity_pct": 81,
+    "ghg_standard": "GHG Protocol Corporate Standard",
+    "emission_factor_sources": "DEFRA 2023 and supplier-specific data for paper mills",
+    "gwp_source": "IPCC AR5",
+    "base_year": "2020",
+    "third_party_verified": "No",
+    "assurance_level": {
+      "value": "None",
+      "absent_ok": true
+    },
+    "verifier_name": null,
+    "sbti_status": "Committed",
+    "target_reduction_pct": 50,
+    "target_year": "2030"
+  },
+  "notes": {
+    "patterns": [
+      "single PDF",
+      "prose",
+      "kg\u2192t conversion",
+      "energy table is an image",
+      "fiscal year end",
+      "absent allocation + cat 4",
+      "derived total"
+    ]
+  }
+}
