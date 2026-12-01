@@ -51,7 +51,7 @@ Synthetic test bundles (fictional suppliers with deliberate traps, in `samples/s
 
 ## What testing on real files found
 
-**1. A unit bug in our own checking code made wrong numbers look trustworthy.** The code treated "mtCO2e" as *million* tonnes every time. Ardagh Metal Packaging uses it to mean *metric* tonnes, so correct values became 157 billion tonnes, and still scored High. The cross-field sum rules didn't catch it, because every value was scaled by the same factor.
+**1. A unit bug in the checking code made wrong numbers look trustworthy.** The code treated "mtCO2e" as *million* tonnes every time. Ardagh Metal Packaging uses it to mean *metric* tonnes, so correct values became 157 billion tonnes, and still scored High. The cross-field sum rules didn't catch it, because every value was scaled by the same factor.
 
 The fix ([`backend/app/verify.py`](../backend/app/verify.py)):
 - "mt" units are now resolved from the evidence ("million" in the source, the SI symbol `Mt`, or whether the million reading would be impossible), never assumed.
