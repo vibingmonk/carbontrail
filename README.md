@@ -4,7 +4,7 @@
 
 A product prototype exploring how to build AI workflows people can actually trust.
 
-> 🎥 Demo: _[link to video]_ · 📄 Design notes: [docs/core-logic.md](docs/core-logic.md)
+> 🎥 [Watch the demo (Loom)](https://www.loom.com/share/e5883a89be4e45d1bb89f9eec67cf02f) · 📄 Design notes: [docs/core-logic.md](docs/core-logic.md)
 
 ---
 
